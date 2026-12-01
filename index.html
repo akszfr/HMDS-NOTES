@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harvest Notebook — DS Series Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F6F3EB;
+      --surface: #FFFFFF;
+      --surface-alt: #EFE9DA;
+      --primary: #4A7C3A;
+      --primary-light: #E7F2E3;
+      --accent: #D9822B;
+      --border: #7A5432;
+      --text: #2D241C;
+      --text-muted: #6E5D4F;
+      --shadow: #C7B99E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+      transition: background-color 0.25s ease;
+    }
+
+    .pixel-font { font-family: 'Silkscreen', monospace; letter-spacing: -0.5px; }
+
+    /* Header & Game Switcher */
+    header {
+      background: var(--surface);
+      border-bottom: 3px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 3px 0 var(--shadow);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 36px; height: 36px;
+      background: var(--primary);
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      display: grid; place-items: center;
+      color: #fff; font-weight: bold;
+      box-shadow: 2px 2px 0 var(--border);
+    }
+    .brand h1 { font-size: 1.15rem; color: var(--primary); }
+    .brand p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--border);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--border); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+
+    /* Game Switcher Tabs */
+    .game-bar {
+      max-width: 1120px;
+      margin: 18px auto 0;
+      padding: 0 20px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .game-tab {
+      padding: 9px 14px;
+      border: 2px solid var(--border);
+      border-radius: 8px 8px 0 0;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: none;
+    }
+    .game-tab.active {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .main-card {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 0 10px 10px 10px;
+      padding: 20px;
+      box-shadow: 4px 4px 0 var(--shadow);
+    }
+
+    /* Last Session Pin */
+    .session-pin {
+      background: var(--primary-light);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .pin-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .pin-box input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      background: #fff;
+    }
+
+    /* Sub Navigation */
+    .sub-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--shadow);
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      padding: 6px 12px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-alt);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sub-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .search-group { display: flex; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .input-ctrl {
+      padding: 7px 11px;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: #fff;
+      min-width: 180px;
+    }
+    .stats-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      background: var(--primary-light);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      color: var(--primary);
+    }
+
+    /* Grid Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      box-shadow: 2px 2px 0 var(--shadow);
+      transition: opacity 0.2s;
+    }
+    .item-card.done {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+    .sprite-slot {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-alt);
+      display: grid; place-items: center;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      font-size: 1.2rem;
+    }
+    .sprite-slot img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      image-rendering: pixelated;
+    }
+    .sprite-slot:hover::after {
+      content: "IMG";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      display: grid; place-items: center;
+    }
+    .item-body { flex: 1; min-width: 0; }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .item-title { font-weight: 700; font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      margin: 4px 0;
+    }
+    .item-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .check-btn {
+      width: 24px; height: 24px;
+      border: 2px solid var(--border);
+      border-radius: 5px;
+      background: #fff;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-weight: bold;
+      color: #fff;
+      display: grid; place-items: center;
+    }
+    .item-card.done .check-btn {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    /* Profile & Livestock Section */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .panel-box {
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--surface-alt);
+    }
+    .panel-box h3 {
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 3px; }
+    .form-row input, .form-row select {
+      width: 100%; padding: 6px 9px;
+      border: 2px solid var(--border); border-radius: 5px;
+      font-size: 0.85rem; background: #fff;
+    }
+    .mini-table {
+      width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.8rem;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border); padding: 6px 8px; background: #fff; text-align: left;
+    }
+    .mini-table th { background: var(--primary-light); font-weight: 700; }
+    .mini-table input {
+      width: 100%; border: 1px solid #ccc; padding: 3px 5px; border-radius: 4px; font-size: 0.8rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; place-items: center; z-index: 100; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: var(--surface); border: 3px solid var(--border);
+      border-radius: 10px; padding: 20px; width: 100%; max-width: 440px;
+      box-shadow: 5px 5px 0 var(--border);
+    }
+    .modal h3 { margin-bottom: 12px; color: var(--primary); }
+    .modal textarea {
+      width: 100%; min-height: 80px; padding: 8px;
+      border: 2px solid var(--border); border-radius: 6px; font-family: inherit;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon pixel-font">HM</div>
+      <div>
+        <h1 class="pixel-font">HARVEST NOTEBOOK</h1>
+        <p>Personal Game Guide & Save Progress Tracker (NDS Series)</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="exportBackup()">Export Backup JSON</button>
+      <button class="btn" onclick="document.getElementById('importFile').click()">Import JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+    </div>
+  </div>
+</header>
+
+<div class="game-bar" id="gameBar"></div>
+
+<div class="container">
+  <div class="main-card">
+    <!-- Last Session Pin -->
+    <div class="session-pin">
+      <div class="pin-box">
+        <label>Sedang Dikerjakan (Last Session)</label>
+        <input type="text" id="pinCurrent" placeholder="Contoh: Nambang Mythic Stone di Mine 3 lantai 60..." oninput="savePin()" />
+      </div>
+      <div class="pin-box">
+        <label>Rencana Selanjutnya (Next Goal)</label>
+        <input type="text" id="pinNext" placeholder="Contoh: Tanggal 14 Spring kasih Cookies ke Celia..." oninput="savePin()" />
+      </div>
+    </div>
+
+    <!-- Sub Tabs -->
+    <div class="sub-tabs" id="subTabs"></div>
+
+    <!-- Dynamic Content Area -->
+    <div id="contentArea"></div>
+  </div>
+</div>
+
+<!-- Hidden Sprite Upload Input -->
+<input type="file" id="spriteUploader" accept="image/*" style="display:none" onchange="handleSpriteUpload(event)" />
+
+<!-- Modal Tambah Item Custom -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <h3 class="pixel-font">+ TAMBAH CATATAN / ITEM</h3>
+    <div class="form-row">
+      <label>Nama Item / Judul</label>
+      <input type="text" id="newTitle" placeholder="Contoh: Relax Tea / Mukumuku" />
+    </div>
+    <div class="form-row">
+      <label>Kategori / Tag</label>
+      <input type="text" id="newCat" placeholder="Contoh: Pot / Winter / Villager" />
+    </div>
+    <div class="form-row">
+      <label>Detail Bahan / Syarat / Lokasi</label>
+      <textarea id="newDesc" placeholder="Tulis bahan resep, cara mendapatkan, atau catatan khusus..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Batal</button>
+      <button class="btn btn-primary" onclick="addNewItem()">Simpan Item</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  hmds: {
+    name: "1. HM DS / DS Cute",
+    colors: { bg: "#F4F7F0", surface: "#FFFFFF", surfaceAlt: "#E8EFE0", primary: "#437A32", primaryLight: "#E2F1DC", accent: "#D9822B", border: "#6E4E2E", shadow: "#B9C7AD" },
+    petTypes: ["Dog", "Cat", "Horse"],
+    livestockTypes: ["Chicken", "Duck", "Cow", "Sheep"]
+  },
+  sunshine: {
+    name: "2. Sunshine Islands",
+    colors: { bg: "#F0F7FA", surface: "#FFFFFF", surfaceAlt: "#E1EFF5", primary: "#1F6E9C", primaryLight: "#DCEFF9", accent: "#E59A24", border: "#2C4D63", shadow: "#B2CBD9" },
+    petTypes: ["Dog", "Cat", "Horse", "Pig"],
+    livestockTypes: ["Chicken", "Cow", "Jersey Cow", "Sheep", "Suffolk Sheep"]
+  },
+  ioh: {
+    name: "3. Island of Happiness",
+    colors: { bg: "#EFF8F6", surface: "#FFFFFF", surfaceAlt: "#DFEFEA", primary: "#1E7F74", primaryLight: "#D8F2EE", accent: "#E06D53", border: "#2A5651", shadow: "#B0CFC9" },
+    petTypes: ["Dog", "Horse"],
+    livestockTypes: ["Chicken", "Cow", "Sheep"]
+  },
+  bazaar: {
+    name: "4. Grand Bazaar",
+    colors: { bg: "#F7F2F8", surface: "#FFFFFF", surfaceAlt: "#ECE2EE", primary: "#6D4482", primaryLight: "#EFE3F5", accent: "#D68C27", border: "#4E325C", shadow: "#C8B6D1" },
+    petTypes: ["Dog", "Cat", "Horse"],
+    livestockTypes: ["Chicken", "Silkie Chicken", "Cow", "Jersey Cow", "Sheep", "Suffolk Sheep"]
+  },
+  twotowns: {
+    name: "5. Tale of Two Towns",
+    colors: { bg: "#FDF3F5", surface: "#FFFFFF", surfaceAlt: "#F6E4E8", primary: "#B83B5E", primaryLight: "#FCE5EC", accent: "#2B6CB0", border: "#6B2D3E", shadow: "#DFB8C2" },
+    petTypes: ["Dog", "Cat", "Horse", "Owl"],
+    livestockTypes: ["Chicken", "Silkie Chicken", "Cow", "Jersey Cow", "Sheep", "Suffolk Sheep", "Alpaca"]
+  }
+};
+
+const DEFAULT_DATA = {
+  hmds: {
+    pin: { current: "", next: "" },
+    profile: { farmer: "", farm: "", date: "Year 1 - Spring 1", spouse: "", heart: "Black" },
+    pets: [
+      { type: "Dog", name: "", hearts: "0" },
+      { type: "Cat", name: "", hearts: "0" },
+      { type: "Horse", name: "", hearts: "0" }
+    ],
+    livestock: [
+      { type: "Chicken", adult: 0, baby: 0, notes: "" },
+      { type: "Duck", adult: 0, baby: 0, notes: "" },
+      { type: "Cow", adult: 0, baby: 0, notes: "" },
+      { type: "Sheep", adult: 0, baby: 0, notes: "" }
+    ],
+    sections: {
+      "Recipes (Cooking)": [
+        // No Utensil
+        { id: "r1", title: "Salad", cat: "No Utensil", desc: "Cucumber / Cabbage / Tomato / Carrot", icon: "🥗", done: false },
+        { id: "r2", title: "Sandwich", cat: "No Utensil", desc: "Bread + Cucumber / Tomato / Boiled Egg", icon: "🥪", done: false },
+        { id: "r3", title: "Fruit Sandwich", cat: "No Utensil", desc: "Bread + Orange / Banana / Apple / Strawberry / Peach / Grape / Pineapple", icon: "🍓", done: false },
+        { id: "r4", title: "Mayonnaise (S/M/L)", cat: "No Utensil", desc: "Egg (S/M/L) + Oil", icon: "🥚", done: false },
+        { id: "r5", title: "Pickled Turnip", cat: "No Utensil", desc: "Turnip", icon: "🥬", done: false },
+        { id: "r6", title: "Pickled Cucumber", cat: "No Utensil", desc: "Cucumber", icon: "🥒", done: false },
+        { id: "r7", title: "Bamboo Rice", cat: "No Utensil", desc: "Bamboo Shoots + Riceball", icon: "🍙", done: false },
+        { id: "r8", title: "Matsutake Rice", cat: "No Utensil", desc: "Matsutake + Riceball", icon: "🍄", done: false },
+        { id: "r9", title: "Mushroom Rice", cat: "No Utensil", desc: "Mushroom + Riceball", icon: "🍄", done: false },
+        { id: "r10", title: "Raisin Bread", cat: "No Utensil", desc: "Bread + Wild Grape", icon: "🍞", done: false },
+        { id: "r11", title: "Ice Cream", cat: "No Utensil", desc: "Milk + Egg", icon: "🍨", done: false },
+        { id: "r12", title: "Relax Tea Leaves", cat: "No Utensil", desc: "Red + Orange + Yellow + Green + Blue + Indigo + Purple Grass + Weed", icon: "🍃", done: false },
+        { id: "r13", title: "Elli Leaves", cat: "No Utensil", desc: "6 jenis Burnt Food + Bodigizer XL + Turbojolt XL", icon: "🌿", done: false },
+        { id: "r14", title: "Sashimi", cat: "No Utensil", desc: "Medium Fish / Large Fish", icon: "🍣", done: false },
+        { id: "r15", title: "Sushi", cat: "No Utensil", desc: "Riceball + Sashimi", icon: "🍣", done: false },
+        { id: "r16", title: "Chirashi Sushi", cat: "No Utensil", desc: "Riceball + Scrambled Eggs + Sashimi + Cucumber", icon: "🍱", done: false },
+        { id: "r17", title: "Buckwheat Chips", cat: "No Utensil", desc: "Buckwheat Flour", icon: "🍘", done: false },
+        { id: "r18", title: "Tofu", cat: "No Utensil", desc: "Soybean (dari Festival / Casino)", icon: "⬜", done: false },
+        // Frying Pan
+        { id: "r19", title: "Stir Fry", cat: "Frying Pan", desc: "Cabbage + Oil", icon: "🥘", done: false },
+        { id: "r20", title: "Fried Rice", cat: "Frying Pan", desc: "Riceball + Oil + Egg", icon: "🍛", done: false },
+        { id: "r21", title: "Savory Pancake", cat: "Frying Pan", desc: "Flour + Cabbage + Oil + Egg", icon: "🥞", done: false },
+        { id: "r22", title: "French Fries", cat: "Frying Pan", desc: "Potato + Oil", icon: "🍟", done: false },
+        { id: "r23", title: "Croquette", cat: "Frying Pan", desc: "Potato + Onion + Egg + Flour + Oil", icon: "🥔", done: false },
+        { id: "r24", title: "Popcorn", cat: "Frying Pan", desc: "Corn", icon: "🍿", done: false },
+        { id: "r25", title: "Cornflakes", cat: "Frying Pan", desc: "Corn + Milk", icon: "🥣", done: false },
+        { id: "r26", title: "Happy Eggplant", cat: "Frying Pan", desc: "Eggplant", icon: "🍆", done: false },
+        { id: "r27", title: "Scrambled Eggs", cat: "Frying Pan", desc: "Egg + Oil", icon: "🍳", done: false },
+        { id: "r28", title: "Omelet", cat: "Frying Pan", desc: "Egg + Milk + Oil", icon: "🍳", done: false },
+        { id: "r29", title: "Omelet Rice", cat: "Frying Pan", desc: "Egg + Milk + Oil + Riceball", icon: "🍛", done: false },
+        { id: "r30", title: "Apple Souffle", cat: "Frying Pan", desc: "Apple", icon: "🍎", done: false },
+        { id: "r31", title: "Curry Bread", cat: "Frying Pan", desc: "Bread + Curry Powder + Oil", icon: "🥖", done: false },
+        { id: "r32", title: "French Toast", cat: "Frying Pan", desc: "Bread + Egg + Oil", icon: "🍞", done: false },
+        { id: "r33", title: "Doughnut", cat: "Frying Pan", desc: "Egg + Milk + Butter + Flour + Oil", icon: "🍩", done: false },
+        { id: "r34", title: "Grilled Fish", cat: "Frying Pan", desc: "Medium Fish", icon: "🐟", done: false },
+        { id: "r35", title: "Fried Thick Noodles", cat: "Frying Pan", desc: "Noodles + Oil", icon: "🍜", done: false },
+        { id: "r36", title: "Fried Noodles", cat: "Frying Pan", desc: "Buckwheat Noodles + Oil", icon: "🍜", done: false },
+        { id: "r37", title: "Tempura", cat: "Frying Pan", desc: "Flour + Egg + Oil + Medium Fish", icon: "🍤", done: false },
+        { id: "r38", title: "Pancake", cat: "Frying Pan", desc: "Flour + Oil + Milk + Egg", icon: "🥞", done: false },
+        { id: "r39", title: "Pot Sticker", cat: "Frying Pan", desc: "Cabbage + Onion + Flour + Oil", icon: "🥟", done: false },
+        { id: "r40", title: "Risotto", cat: "Frying Pan", desc: "Tomato + Onion + Riceball + Oil", icon: "🍚", done: false },
+        { id: "r41", title: "Dry Curry", cat: "Frying Pan", desc: "Riceball + Curry Powder", icon: "🍛", done: false },
+        // Pot
+        { id: "r42", title: "Hot Milk", cat: "Pot", desc: "Milk", icon: "🥛", done: false },
+        { id: "r43", title: "Hot Chocolate", cat: "Pot", desc: "Milk + Chocolate", icon: "☕", done: false },
+        { id: "r44", title: "Wild Grape Wine", cat: "Pot", desc: "Wild Grape + Wine + Purple Grass", icon: "🍷", done: false },
+        { id: "r45", title: "Pumpkin Stew", cat: "Pot", desc: "Pumpkin", icon: "🎃", done: false },
+        { id: "r46", title: "Fish Stew", cat: "Pot", desc: "Medium Fish / Large Fish", icon: "🍲", done: false },
+        { id: "r47", title: "Boiled Spinach", cat: "Pot", desc: "Spinach", icon: "🥬", done: false },
+        { id: "r48", title: "Boiled Egg", cat: "Pot", desc: "Egg", icon: "🥚", done: false },
+        { id: "r49", title: "Candied Potato", cat: "Pot", desc: "Sweet Potato", icon: "🍠", done: false },
+        { id: "r50", title: "Dumplings", cat: "Pot", desc: "Cabbage + Onion + Flour + Oil", icon: "🥟", done: false },
+        { id: "r51", title: "Strawberry Jam", cat: "Pot", desc: "Strawberry", icon: "🍓", done: false },
+        { id: "r52", title: "Apple Jam", cat: "Pot", desc: "Apple", icon: "🍎", done: false },
+        { id: "r53", title: "Grape Jam", cat: "Pot", desc: "Wild Grape", icon: "🍇", done: false },
+        { id: "r54", title: "Marmalade", cat: "Pot", desc: "Orange", icon: "🍊", done: false },
+        { id: "r55", title: "Cheese Fondue", cat: "Pot", desc: "Cheese + Bread", icon: "🧀", done: false },
+        { id: "r56", title: "Noodles", cat: "Pot", desc: "Flour", icon: "🍜", done: false },
+        { id: "r57", title: "Curry Noodles", cat: "Pot", desc: "Noodles + Curry Powder", icon: "🍜", done: false },
+        { id: "r58", title: "Tempura Noodles", cat: "Pot", desc: "Tempura + Noodles", icon: "🍜", done: false },
+        { id: "r59", title: "Buckwheat Noodles", cat: "Pot", desc: "Buckwheat Flour", icon: "🍜", done: false },
+        { id: "r60", title: "Tempura Buckwheat Noodles", cat: "Pot", desc: "Tempura + Buckwheat Noodles", icon: "🍜", done: false },
+        { id: "r61", title: "Mountain Stew", cat: "Pot", desc: "Carrot + Bamboo Shoots + Shiitake", icon: "🍲", done: false },
+        { id: "r62", title: "Rice Soup", cat: "Pot", desc: "Riceball", icon: "🥣", done: false },
+        { id: "r63", title: "Porridge", cat: "Pot", desc: "Milk + Riceball", icon: "🥣", done: false },
+        { id: "r64", title: "Tempura Rice", cat: "Pot", desc: "Tempura + Riceball", icon: "🍤", done: false },
+        { id: "r65", title: "Egg Over Rice", cat: "Pot", desc: "Egg + Riceball", icon: "🍚", done: false },
+        { id: "r66", title: "Stew", cat: "Pot", desc: "Flour + Milk", icon: "🍲", done: false },
+        { id: "r67", title: "Curry Rice", cat: "Pot", desc: "Riceball + Curry Powder", icon: "🍛", done: false },
+        { id: "r68", title: "Colored Curries (7 Warna)", cat: "Pot", desc: "Riceball + Curry Powder + Colored Grass (Blue/Green/Red/Yellow/Orange/Purple/Indigo)", icon: "🍛", done: false },
+        { id: "r69", title: "Rainbow Curry", cat: "Pot", desc: "7 Colored Curries + Curry Rice", icon: "🌈", done: false },
+        { id: "r70", title: "Ultimate Curry", cat: "Pot", desc: "Rainbow Curry + 6 jenis Burnt Food (semua kategori alat)", icon: "🍛", done: false },
+        { id: "r71", title: "Finest Curry", cat: "Pot", desc: "Rainbow Curry + 6 jenis Burnt Food + Weed", icon: "👑", done: false },
+        { id: "r72", title: "Relax Tea", cat: "Pot", desc: "Relax Tea Leaves", icon: "🍵", done: false },
+        // Mixer
+        { id: "r73", title: "Fruit Juices (Pineapple/Tomato/Grape/Peach/Banana/Orange/Apple)", cat: "Mixer", desc: "Buah tunggal sesuai nama jus", icon: "🧃", done: false },
+        { id: "r74", title: "Strawberry Milk", cat: "Mixer", desc: "Strawberry + Milk", icon: "🍓", done: false },
+        { id: "r75", title: "Fruit Juice & Fruit Latte", cat: "Mixer", desc: "Buah (Apple/Orange/Pineapple/Peach/Banana/Grape/Strawberry) (+ Milk untuk Latte)", icon: "🥤", done: false },
+        { id: "r76", title: "Vegetable Juice & Vegetable Latte", cat: "Mixer", desc: "Sayur (Cucumber/Cabbage/Carrot/Onion/Spinach/Pumpkin/Turnip) (+ Milk untuk Latte)", icon: "🥬", done: false },
+        { id: "r77", title: "Mixed Juice & Mixed Latte", cat: "Mixer", desc: "Fruit Juice + Vegetable Juice (+ Milk untuk Latte)", icon: "🍹", done: false },
+        { id: "r78", title: "Ketchup", cat: "Mixer", desc: "Tomato + Onion", icon: "🍅", done: false },
+        { id: "r79", title: "Butter", cat: "Mixer", desc: "Milk", icon: "🧈", done: false },
+        { id: "r80", title: "Fish Sticks", cat: "Mixer", desc: "Medium Fish / Large Fish", icon: "🐟", done: false },
+        { id: "r81", title: "Bodigizer", cat: "Mixer", desc: "Orange Grass + Black Grass + Red Magic Flower", icon: "🧪", done: false },
+        { id: "r82", title: "Turbojolt", cat: "Mixer", desc: "Orange Grass + White Grass + Red Magic Flower", icon: "⚡", done: false },
+        // Oven
+        { id: "r83", title: "Baked Corn", cat: "Oven", desc: "Corn", icon: "🌽", done: false },
+        { id: "r84", title: "Toasted Riceball", cat: "Oven", desc: "Riceball", icon: "🍙", done: false },
+        { id: "r85", title: "Roasted Rice Cake", cat: "Oven", desc: "Rice Cake", icon: "🍡", done: false },
+        { id: "r86", title: "Baked Sweet Potato", cat: "Oven", desc: "Sweet Potato", icon: "🍠", done: false },
+        { id: "r87", title: "Toast", cat: "Oven", desc: "Bread", icon: "🍞", done: false },
+        { id: "r88", title: "Dinner Roll", cat: "Oven", desc: "Bread + Milk + Butter", icon: "🥐", done: false },
+        { id: "r89", title: "Pizza", cat: "Oven", desc: "Cheese + Flour + Ketchup", icon: "🍕", done: false },
+        { id: "r90", title: "Doria", cat: "Oven", desc: "Onion + Butter + Milk + Riceball + Flour", icon: "🥘", done: false },
+        { id: "r91", title: "Gratin", cat: "Oven", desc: "Onion + Butter + Milk + Cheese + Flour", icon: "🧀", done: false },
+        { id: "r92", title: "Buckwheat Ball", cat: "Oven", desc: "Egg + Flour + Buckwheat Flour", icon: "🍪", done: false },
+        { id: "r93", title: "Sweet Potato (Dessert)", cat: "Oven", desc: "Sweet Potato + Egg + Butter", icon: "🍠", done: false },
+        { id: "r94", title: "Cookies & Chocolate Cookies", cat: "Oven", desc: "Egg + Flour + Butter (+ Chocolate untuk Chocolate Cookies)", icon: "🍪", done: false },
+        { id: "r95", title: "Cake & Chocolate Cake", cat: "Oven", desc: "Egg + Flour + Butter + Fruit (atau + Chocolate)", icon: "🎂", done: false },
+        { id: "r96", title: "Cheesecake", cat: "Oven", desc: "Egg + Cheese + Milk", icon: "🍰", done: false },
+        { id: "r97", title: "Apple Pie", cat: "Oven", desc: "Apple + Egg + Butter + Flour", icon: "🥧", done: false },
+        // Steamer
+        { id: "r98", title: "Moon Dumpling", cat: "Steamer", desc: "Dumpling Mix", icon: "🍡", done: false },
+        { id: "r99", title: "Green Dumpling", cat: "Steamer", desc: "Rice Cake + Weed", icon: "🍡", done: false },
+        { id: "r100", title: "Bamboo Dumpling", cat: "Steamer", desc: "Rice Cake + Bamboo Shoots", icon: "🎋", done: false },
+        { id: "r101", title: "Steamed Bun & Cheese Steamed Bun", cat: "Steamer", desc: "Flour + Oil (+ Cheese)", icon: "🥟", done: false },
+        { id: "r102", title: "Shaomai", cat: "Steamer", desc: "Onion + Cabbage + Egg + Flour", icon: "🥟", done: false },
+        { id: "r103", title: "Steamed Egg", cat: "Steamer", desc: "Egg + Shiitake + Bamboo Shoots", icon: "🍮", done: false },
+        { id: "r104", title: "Chinese Bun", cat: "Steamer", desc: "Shiitake + Bamboo Shoots + Carrot + Flour", icon: "🥟", done: false },
+        { id: "r105", title: "Curry Bun", cat: "Steamer", desc: "Flour + Curry Powder", icon: "🥟", done: false },
+        { id: "r106", title: "Steamed Dumpling", cat: "Steamer", desc: "Cabbage + Onion + Flour + Oil", icon: "🥟", done: false },
+        { id: "r107", title: "Sponge Cake & Steamed Cake", cat: "Steamer", desc: "Egg + Flour (atau Egg + Milk + Oil)", icon: "🍰", done: false },
+        { id: "r108", title: "Pudding & Pumpkin Pudding", cat: "Steamer", desc: "Egg + Milk (+ Pumpkin)", icon: "🍮", done: false }
+      ],
+      "101 Harvest Sprites": [
+        { id: "s1", title: "Guts", cat: "Leader (Brown)", desc: "Otomatis muncul di awal saat masuk ke Sprite Company Tree.", icon: "🤎", done: false },
+        // Blue Watering
+        { id: "s2", title: "Ceruleano", cat: "Watering (Blue)", desc: "Cangkul & siram petak rahasia di area Vesta's Farm.", icon: "💧", done: false },
+        { id: "s3", title: "Chorori", cat: "Watering (Blue)", desc: "Cangkul & siram petak rahasia di area rumput sekitar Blue Bar.", icon: "💧", done: false },
+        { id: "s4", title: "Walter", cat: "Watering (Blue)", desc: "Cangkul & siram petak rahasia di halaman Villa Romana.", icon: "💧", done: false },
+        { id: "s5", title: "Rainy", cat: "Watering (Blue)", desc: "Cangkul & siram petak rahasia di dekat rumah Galen & Nina.", icon: "💧", done: false },
+        { id: "s6", title: "Juna / Sora / Blue / Paige / Fry", cat: "Watering (Blue)", desc: "Siram total 1.000 / 5.000 / 10.000 / 30.000 / 50.000 petak tanah.", icon: "🚿", done: false },
+        { id: "s7", title: "Misty", cat: "Watering (Blue)", desc: "Isi ulang Watering Can di kolam air mancur depan Villa Romana.", icon: "⛲", done: false },
+        { id: "s8", title: "Roli & Maddie", cat: "Watering (Blue)", desc: "Gunakan Watering Can level Mystrile (Roli) & Blessed/Mythic (Maddie).", icon: "🪣", done: false },
+        // Green Animal
+        { id: "s9", title: "Forest / Fraw / Ridge", cat: "Animal (Green)", desc: "Lahirkan 1 / 10 / 20 anak sapi atau domba di kandang.", icon: "🐄", done: false },
+        { id: "s10", title: "Ali / Cady / Paddy", cat: "Animal (Green)", desc: "Tetaskan 1 / 10 / 20 anak ayam atau bebek dari inkubator.", icon: "🐣", done: false },
+        { id: "s11", title: "Veggie / Kevin / Kamar", cat: "Animal (Green)", desc: "Perah susu sapi pakai Touch Glove 1 / 300 / 700 kali.", icon: "🥛", done: false },
+        { id: "s12", title: "Moor / Vail / Karaf", cat: "Animal (Green)", desc: "Cukur bulu domba pakai Touch Glove 1 / 300 / 700 kali.", icon: "🐑", done: false },
+        // Indigo Fishing
+        { id: "s13", title: "Bluey / Riviera / Reese / Woods", cat: "Fishing (Indigo)", desc: "Pancing ikan di Goddess Pond / Sungai Vesta / Hot Spring / Kolam Kebunmu.", icon: "🎣", done: false },
+        { id: "s14", title: "Sam / Samy / Tricky / Rivy / Gigi / Pedra / Yacht", cat: "Fishing (Indigo)", desc: "Pancing total 1 / 50 / 500 / 1.000 / 5.000 / 10.000 / 50.000 ikan.", icon: "🐟", done: false },
+        { id: "s15", title: "Karin", cat: "Fishing (Indigo)", desc: "Gunakan Fishing Rod level Mystrile atau lebih tinggi.", icon: "🎣", done: false },
+        // Orange Lumber
+        { id: "s16", title: "Oran", cat: "Lumber (Orange)", desc: "Selesaikan event awal Mayor Thomas di kebunmu.", icon: "🪓", done: false },
+        { id: "s17", title: "Bran / Decoy / Woody", cat: "Lumber (Orange)", desc: "Hancurkan 100 / 250 / 500 cabang kayu kecil (Branches).", icon: "🪵", done: false },
+        { id: "s18", title: "Pierre / Til", cat: "Lumber (Orange)", desc: "Tebang 15 / 100 tunggul pohon (Stumps).", icon: "🌲", done: false },
+        { id: "s19", title: "Stony / Rosh / Alpen", cat: "Lumber (Orange)", desc: "Hancurkan 100 / 250 / 500 batu kecil dengan Hammer.", icon: "🪨", done: false },
+        { id: "s20", title: "Rocky / Valie", cat: "Lumber (Orange)", desc: "Hancurkan 15 / 100 batu besar (Smooth Stones).", icon: "🪨", done: false },
+        { id: "s21", title: "Fen", cat: "Lumber (Orange)", desc: "Gunakan Axe level Mystrile atau lebih tinggi.", icon: "🪓", done: false },
+        // Red Shipping
+        { id: "s22", title: "Red / Magma / Fuego / Gennie / Sizzling / Pyro / Wooly / Laine", cat: "Shipping (Red)", desc: "Kumpulkan 100 / 300 / 500 / 1.000 / 5.000 / 10.000 / 15.000 / 30.000 hasil ternak TANPA Touch Glove.", icon: "📦", done: false },
+        { id: "s23", title: "Essa / Betty / Chamy / Ole", cat: "Shipping (Red)", desc: "Jual (Ship) total 1.000 / 5.000 / 10.000 / 30.000 item apa saja.", icon: "🚚", done: false },
+        // Violet Healing
+        { id: "s24", title: "Violetto / Carey / Sacre", cat: "Healing (Violet)", desc: "Gunakan Hot Spring pertama kali (Violetto), berendam total 200 jam (Carey) & 500 jam (Sacre).", icon: "♨️", done: false },
+        { id: "s25", title: "Nette / Whitney / Juna / Sunn", cat: "Healing (Violet)", desc: "Minta tim Violet memulihkan stamina 100 / 500 / 750 / 1.000 kali.", icon: "💜", done: false },
+        { id: "s26", title: "Anime / Powery / Koto", cat: "Healing (Violet)", desc: "Makan 30 / 80 / 150 rumput liar (Wild Grasses).", icon: "🌿", done: false },
+        { id: "s27", title: "Spirity & Souly", cat: "Healing (Violet)", desc: "Beli minuman berbayar di Blue Bar sebanyak 1 kali (Spirity) & 50 kali (Souly).", icon: "🍹", done: false },
+        // Yellow Soil & Brush
+        { id: "s28", title: "Yellow / Canary / Kali / Johnny", cat: "Yellow Team", desc: "Sikat (Brush) hewan pakai Touch Glove 50 / 100 / 300 / 500 kali.", icon: "🧹", done: false },
+        { id: "s29", title: "Brushy / Mouton / Boohoo / Canal", cat: "Yellow Team", desc: "Ajak bicara hewan pakai Touch Glove 50 / 100 / 300 / 500 kali.", icon: "💛", done: false },
+        { id: "s30", title: "Meow / Beta / Ai / Ciel", cat: "Yellow Team", desc: "Panen 1 / 1.000 / 5.000 / 10.000 tanaman dari kebunmu.", icon: "🌾", done: false },
+        // White Casino & Black Channel & Gray Mining
+        { id: "s31", title: "Jet (Shop)", cat: "White / Casino", desc: "Periksa sisi utara kotak oranye di lantai 2 Inner Inn.", icon: "🏪", done: false },
+        { id: "s32", title: "Jackie (Exit)", cat: "White / Casino", desc: "Coba berjalan keluar Valley ke arah jalan Mineral Town.", icon: "🚧", done: false },
+        { id: "s33", title: "Roller / Hops / Tep / Jum", cat: "White / Casino", desc: "Periksa pemanggang luar Inn (Roller), sumur Blue Bar (Hops), kompor dapur Inn (Tep), air mancur Romana (Jum).", icon: "🎰", done: false },
+        { id: "s34", title: "Mercury / Venus / Earth / Mars / Jupiter / Saturn / Uranus / Neptune / Pluto", cat: "Channel (Black)", desc: "Ch.1 Awal, Ch.2 Beli Karen 10 hari, Ch.3 20 Sprites, Ch.4 Ship 300 crops, Ch.5 Beli 5 Records, Ch.6 3 Festival, Ch.7 100+ FP, Ch.8 1 Sprite, Ch.9 Ship 100.000 item sama.", icon: "📺", done: false },
+        { id: "s35", title: "Mick / Woohoo / Sue / Magic / Bali / Lex / Baby", cat: "Mining & Secret", desc: "Pecah 100 & 250 batu tambang, Hammer/Hoe/Sickle Mystrile, cangkul Black Grass di tambang, periksa guci di Sprite Tree (60+ Sprites).", icon: "⛏️", done: false }
+      ],
+      "TV Shopping (Ch. 2)": [
+        { id: "tv1", title: "Round Table (500 G)", cat: "Tahap 1: Awal", desc: "Wajib dibeli agar Gotz membuka 1st House Upgrade.", icon: "🪑", done: false },
+        { id: "tv2", title: "Clock (2.000 G)", cat: "Tahap 1: Awal", desc: "Menampilkan jam di sudut layar.", icon: "🕰️", done: false },
+        { id: "tv3", title: "Tool Box (2.000 G)", cat: "Tahap 1: Awal", desc: "Penyimpanan alat ekstra di dalam rumah.", icon: "🧰", done: false },
+        { id: "tv4", title: "Ornament Box (2.500 G)", cat: "Tahap 1: Awal", desc: "Penyimpanan perhiasan & aksesori.", icon: "💍", done: false },
+        { id: "tv5", title: "Shelves (2.500 G)", cat: "Tahap 2: 1st Upgrade", desc: "Lemari penyimpanan item non-makanan.", icon: "🗄️", done: false },
+        { id: "tv6", title: "Refrigerator (2.500 G)", cat: "Tahap 2: 1st Upgrade", desc: "Kulkas penyimpanan bahan makanan & masakan.", icon: "❄️", done: false },
+        { id: "tv7", title: "Kitchen (4.000 G)", cat: "Tahap 2: 1st Upgrade", desc: "Dapur utama (wajib dibeli sebelum alat masak muncul).", icon: "🍳", done: false },
+        { id: "tv8", title: "Pot (1.000 G)", cat: "Tahap 2: 1st Upgrade", desc: "Alat masak panci.", icon: "🍲", done: false },
+        { id: "tv9", title: "Frying Pan (1.200 G)", cat: "Tahap 2: 1st Upgrade", desc: "Alat masak wajan.", icon: "🍳", done: false },
+        { id: "tv10", title: "Mixer (1.200 G)", cat: "Tahap 2: 1st Upgrade", desc: "Alat masak blender.", icon: "🥤", done: false },
+        { id: "tv11", title: "Oven (2.500 G)", cat: "Tahap 2: 1st Upgrade", desc: "Alat masak pemanggang.", icon: "♨️", done: false },
+        { id: "tv12", title: "Steamer (2.000 G)", cat: "Tahap 2: 1st Upgrade", desc: "Alat masak kukusan.", icon: "🥟", done: false },
+        { id: "tv13", title: "Big Bed (10.000 G)", cat: "Tahap 3: 2nd Upgrade", desc: "Tempat tidur besar (syarat wajib menikah).", icon: "🛏️", done: false }
+      ],
+      "Crops & Trees": [
+        { id: "c1", title: "Turnip / Potato / Cucumber", cat: "Spring (Vesta)", desc: "Turnip (5h, 60G) | Potato (8h, 80G) | Cucumber (10h/regrow 5h, 60G).", icon: "🌱", done: false },
+        { id: "c2", title: "Strawberry & Cabbage", cat: "Spring (Karen Unlock)", desc: "Strawberry: jual 100 Turnip/Potato/Cucumber | Cabbage: jual 100 Strawberry.", icon: "🍓", done: false },
+        { id: "c3", title: "Tomato / Corn / Onion", cat: "Summer (Vesta)", desc: "Tomato (10h/3h, 60G) | Corn (15h/3h, 100G) | Onion (8h, 80G).", icon: "🍅", done: false },
+        { id: "c4", title: "Pumpkin & Pineapple", cat: "Summer (Karen Unlock)", desc: "Pumpkin: jual 100 Tomato/Corn/Onion | Pineapple: jual 100 Pumpkin (21h/5h, 500G).", icon: "🍍", done: false },
+        { id: "c5", title: "Eggplant / Carrot / Yam", cat: "Fall (Vesta)", desc: "Eggplant (10h/3h) | Carrot (8h) | Yam (6h/regrow 2h, 100G - paling untung!).", icon: "🍠", done: false },
+        { id: "c6", title: "Spinach & Green Pepper", cat: "Fall (Karen Unlock)", desc: "Spinach: jual 100 Eggplant/Carrot/Yam | Green Pepper: jual 100 Spinach.", icon: "🫑", done: false },
+        { id: "c7", title: "Peach / Banana / Orange Trees", cat: "Fruit Trees (Summer)", desc: "Tumbuh 14 hari (ruang 3x3), berbuah tiap 3 hari di Summer.", icon: "🍑", done: false },
+        { id: "c8", title: "Apple & Grape Trees", cat: "Fruit Trees (Fall)", desc: "Tumbuh 14 hari (ruang 3x3), berbuah tiap 3 hari di Fall.", icon: "🍎", done: false },
+        { id: "c9", title: "Shiitake / Matsutake / Toadstool", cat: "Mushroom Shed", desc: "Tanam di atas kayu (Lumber) di Mushroom Shed & siram tiap hari (20-40 hari).", icon: "🍄", done: false }
+      ],
+      "Mines & Tools": [
+        { id: "m1", title: "Mine 1 (10 Lantai)", cat: "Excavation Site", desc: "Masuk area galian dengan Hammer pagi/malam. Berisi Copper, Silver, Gold, Mystrile.", icon: "⛏️", done: false },
+        { id: "m2", title: "Mine 2 (255 Lantai)", cat: "Legendary Sword", desc: "Lantai 255 berisi Legendary Sword (syarat: min. 1 alat level Mystrile). Ada Pink Diamond & Alexandrite.", icon: "🗡️", done: false },
+        { id: "m3", title: "Mine 3 — Cursed Tools (6 Alat)", cat: "Lantai 24-197", desc: "Cangkul tanah lantai 24, 35, 48, 52, 68, 71, 87, 99, 106, 118, 124, 135, 142, 153, 162, 178, 185, 197.", icon: "🔮", done: false },
+        { id: "m4", title: "Mine 3 — Cursed Accessories (9 Item)", cat: "Lantai 324-497", desc: "Lantai 324, 335, 348, 352, 368, 371, 387, 399, 406, 418, 424, 435, 442, 453, 462, 478, 485, 497 (Teleport Stone, Time Ring, Goddess/Kappa Hat, dll).", icon: "💎", done: false },
+        { id: "m5", title: "Bless Cursed Items (Church)", cat: "100.000 G / item", desc: "Pasang (equip) item terkutuk lalu telepon Church untuk menyucikannya.", icon: "✨", done: false },
+        { id: "m6", title: "Mine 4 (65.535 Lantai)", cat: "Wonderful Stones", desc: "Kumpulkan 9 bola warna Wonderful Stones untuk mengabulkan permintaan Harvest Goddess.", icon: "🌟", done: false }
+      ],
+      "Festivals": [
+        { id: "f1", title: "Spring 01: New Years Day", cat: "Spring", desc: "Beach 10 AM - 6 PM. Dapat Rice Cake dari Thomas.", icon: "🍡", done: false },
+        { id: "f2", title: "Spring 14: Spring Thanksgiving", cat: "Spring", desc: "Beri Cookies ke gadis (+1000 LP). Di DS Cute, kandidat pria datang memberi Chocolate Cookies.", icon: "🍪", done: false },
+        { id: "f3", title: "Spring 18: Duck Festival", cat: "Spring", desc: "Popuri menjemput bebek pada tanggal 17.", icon: "🦆", done: false },
+        { id: "f4", title: "Spring 22: Cooking Contest", cat: "Spring", desc: "Beach 10 AM - 12 PM (kembali < 6 PM). Waspada glitch versi US & freeze Oven di DS Cute.", icon: "👨‍🍳", done: false },
+        { id: "f5", title: "Summer 07: Chicken Festival", cat: "Summer", desc: "Popuri menjemput ayam pada tanggal 6.", icon: "🐔", done: false },
+        { id: "f6", title: "Summer 20: Cow Festival", cat: "Summer", desc: "Rick menjemput sapi dewasa sehat pada tanggal 19.", icon: "🐄", done: false },
+        { id: "f7", title: "Summer 24: Fireworks", cat: "Summer", desc: "Beach 6 PM - 9 PM. Nonton kembang api bersama kandidat Green Heart+.", icon: "🎆", done: false },
+        { id: "f8", title: "Fall 09: Harvest Festival", cat: "Fall", desc: "Beach 10 AM - 6 PM. Masukkan bahan ke panci raksasa (Poison Mushroom 5 tahun berturut-turut untuk Witch Princess).", icon: "🍲", done: false },
+        { id: "f9", title: "Fall 21: Sheep Festival", cat: "Fall", desc: "Rick menjemput domba berbulu penuh (unshorn) pada tanggal 20.", icon: "🐑", done: false },
+        { id: "f10", title: "Fall 30: Pumpkin Festival", cat: "Fall", desc: "Siapkan Cookies/Cake/Chocolate untuk anak-anak (Kate 6-7 AM, Hugh 8-9 AM, Popuri 10-11 AM).", icon: "🎃", done: false },
+        { id: "f11", title: "Winter 14: Winter Thanksgiving", cat: "Winter", desc: "Gadis (Purple Heart+) memberi Chocolate ke rumahmu. Di DS Cute, kamu memberi Chocolate ke kandidat pria.", icon: "🍫", done: false },
+        { id: "f12", title: "Winter 24: Starry Night", cat: "Winter", desc: "Ajak kandidat (Green Heart+) pada tanggal 23 untuk makan malam tanggal 24.", icon: "🎄", done: false },
+        { id: "f13", title: "Winter 25: Stocking Festival", cat: "Winter", desc: "Tidur > 9 PM dengan Stocking tergantung (dapatkan dari Nina 200+ FP dengan memberi Yarn di Winter 1-23).", icon: "🧦", done: false }
+      ],
+      "Villagers & Candidates": [
+        { id: "v1", title: "Celia", cat: "Bachelorette", desc: "Favorite (+800 LP): Cake | Liked (+500 LP): Relax Tea, Curry Rice, Ice Cream, Apple Pie, Strawberries.", icon: "💚", done: false },
+        { id: "v2", title: "Muffy", cat: "Bachelorette", desc: "Favorite (+800 LP): Apple Pie | Liked: Wine, Jewelry, Ice Cream, Pineapple Juice, Moondrop Flower.", icon: "💛", done: false },
+        { id: "v3", title: "Nami", cat: "Bachelorette", desc: "Favorite (+800 LP): Gratin | Liked: Curry Rice, Grape Juice, Wild Grapes, Lithograph, Red Magic Flower.", icon: "❤️", done: false },
+        { id: "v4", title: "Lumina", cat: "Bachelorette", desc: "Favorite (+800 LP): Relax Tea | Liked: Strawberry Milk, Omelet Rice, Jewelry, Perfume, Toy Flower.", icon: "🩷", done: false },
+        { id: "v5", title: "Flora", cat: "Bachelorette", desc: "Favorite (+800 LP): Rainbow Curry | Liked: Curry Rice, Dry Curry, Lithograph, Fish Stew, Diamonds.", icon: "💙", done: false },
+        { id: "v6", title: "Leia (Mermaid)", cat: "Special Candidate", desc: "Favorite: Large Fish | Liked: Medium Fish, Sashimi, Grilled Fish. Syarat: 60 Sprites + Duck Pond.", icon: "🧜‍♀️", done: false },
+        { id: "v7", title: "Keira (Mine 3 Fl. 255)", cat: "Special Candidate", desc: "Favorite: Finest/Ultimate Curry | Liked: Golden Lumber, Mythic Stone, Pink Diamond, Alexandrite.", icon: "👸", done: false },
+        { id: "v8", title: "Witch Princess & Harvest Goddess", cat: "Special Candidate", desc: "Witch Fav: Rainbow Curry | Goddess Fav: Strawberry (wajib 101 Sprites + lengkap Shipped & Mine list).", icon: "👑", done: false },
+        { id: "v9", title: "Bachelors (HM DS Cute)", cat: "DS Cute Only", desc: "Skye (Finest Curry), Rock (Cheese Fondue), Gustafa (Hot Milk), Marlin (Elli Leaves), Carter (Lithograph), Griffin (Fish Stew).", icon: "💙", done: false },
+        { id: "v10", title: "Villagers Penting (Ruby, Nina, Romana, Daryl)", cat: "Villagers", desc: "Ruby (buka dapur Inn), Nina (200 FP + Yarn = Stocking), Romana (100 FP = Cat), Daryl (100 FP = ruang bawah tanah Leia).", icon: "🏘️", done: false }
+      ],
+      "Buildings & Makers": [
+        { id: "b1", title: "1st & 2nd House Upgrade", cat: "Gotz", desc: "1st: 3.000G + 200 Lumber (butuh Round Table) | 2nd: 10.000G + 700 Lumber.", icon: "🏠", done: false },
+        { id: "b2", title: "Animal Barn & Bird Shed", cat: "Gotz", desc: "Barn (Sapi/Domba): 6.800G + 300 Lumber | Bird Shed (Ayam/Bebek): 5.000G + 420 Lumber.", icon: "🏚️", done: false },
+        { id: "b3", title: "Duck Pond & Mushroom Shed", cat: "Gotz", desc: "Duck Pond: 100.000G + 600 Lumber (wajib untuk Leia) | Mushroom Shed: 25.000G + 300 Lumber.", icon: "🦆", done: false },
+        { id: "b4", title: "Maker Shed + 6 Maker Machines", cat: "Gotz & Gray", desc: "Maker Shed (30.000G). Pesan ke Gray (20.000G + 1 Adamantite): Cheese, Yogurt, Mayonnaise, Yarn, Seed, Cannery.", icon: "⚙️", done: false },
+        { id: "b5", title: "Basement (1-3 Lantai)", cat: "Gotz", desc: "30.000G + 999 Lumber per lantai. Gunakan Season Sun dari Mine 3 untuk mengatur musim.", icon: "🪜", done: false }
+      ]
+    }
+  },
+  sunshine: {
+    pin: { current: "", next: "" },
+    profile: { farmer: "", farm: "", date: "Year 1 - Spring 1", spouse: "", heart: "Black" },
+    pets: [{ type: "Dog", name: "", hearts: "0" }, { type: "Cat", name: "", hearts: "0" }, { type: "Horse", name: "", hearts: "0" }, { type: "Pig", name: "", hearts: "0" }],
+    livestock: [{ type: "Chicken", adult: 0, baby: 0, notes: "" }, { type: "Cow", adult: 0, baby: 0, notes: "" }, { type: "Sheep", adult: 0, baby: 0, notes: "" }],
+    sections: {
+      "100 Sun Stones & Islands": [
+        { id: "si1", title: "Meadow Island (3 Stones) & Link Island (3 Stones)", cat: "Island Unlock", desc: "Pulau festival dan pulau penghubung area pertanian khusus.", icon: "🏝️", done: false },
+        { id: "si2", title: "Volcano Island (8 Stones)", cat: "Island Unlock", desc: "Pulau tambang 255 lantai (Orichalc, Mythic Stone, Pink Diamond).", icon: "🌋", done: false },
+        { id: "si3", title: "Mystic (12) / Animal (10) / Mushroom (12)", cat: "Island Unlock", desc: "Pulau Kuil Goddess, Pulau Hewan Liar, dan Pulau Jamur (Shea & Wada).", icon: "🍄", done: false },
+        { id: "si4", title: "Rice (5) / Fruit (10) / Greenhouse (15)", cat: "Link Sub-Islands", desc: "Sawah padi, kebun pohon buah, dan rumah kaca lintas musim.", icon: "🌾", done: false },
+        { id: "si5", title: "Sunny Island (22 Stones)", cat: "Final Island", desc: "Pulau terakhir tempat Mark/Chelsea + 5 Hidden Sun Stones tersembunyi.", icon: "☀️", done: false }
+      ],
+      "Recipes (Diner & Cafe)": [
+        { id: "sir1", title: "Porridge (Favorit Vaughn)", cat: "Diner", desc: "Cooked Rice + Milk", icon: "🥣", done: false },
+        { id: "sir2", title: "Gazpacho (Favorit Elliot)", cat: "Diner", desc: "Tomato + Cucumber + Onion + Bread", icon: "🍲", done: false },
+        { id: "sir3", title: "Tofu Steak (Favorit Sabrina)", cat: "Diner", desc: "Tofu + Oil", icon: "⬜", done: false },
+        { id: "sir4", title: "Yam Dessert (Favorit Lanna)", cat: "Cafe", desc: "Sweet Potato + Egg + Butter", icon: "🍠", done: false }
+      ],
+      "7 Wonderful Stones": [
+        { id: "siw1", title: "Red / Blue / Yellow / Green / Orange / Purple / Indigo", cat: "Tool Upgrades", desc: "Red (+panjang), Blue (+lebar), Yellow (fungsi khusus), Green (-stamina), Orange (x2 hasil), Purple (+2G), Indigo (+5 slot).", icon: "💎", done: false }
+      ]
+    }
+  },
+  ioh: {
+    pin: { current: "", next: "" },
+    profile: { farmer: "", farm: "", date: "Year 1 - Spring 1", spouse: "", heart: "Black" },
+    pets: [{ type: "Dog", name: "", hearts: "0" }, { type: "Horse", name: "", hearts: "0" }],
+    livestock: [{ type: "Chicken", adult: 0, baby: 0, notes: "" }, { type: "Cow", adult: 0, baby: 0, notes: "" }, { type: "Sheep", adult: 0, baby: 0, notes: "" }],
+    sections: {
+      "Island Bridges & Expansion": [
+        { id: "ioh1", title: "Bridge to Meadow / Forest / Mountain", cat: "Gannon", desc: "Bangun jembatan lewat Gannon untuk membuka area dan mengundang Sub-Villagers.", icon: "🌉", done: false }
+      ],
+      "Recipes & Wonderfuls": [
+        { id: "ioh2", title: "Diner & Cafe Recipes", cat: "Cooking", desc: "Kumpulkan resep dari Hailie dan Luke dengan memberikan bahan dasar.", icon: "🍳", done: false }
+      ]
+    }
+  },
+  bazaar: {
+    pin: { current: "", next: "" },
+    profile: { farmer: "", farm: "", date: "Year 1 - Spring 1", spouse: "", heart: "Black" },
+    pets: [{ type: "Dog", name: "", hearts: "0" }, { type: "Cat", name: "", hearts: "0" }, { type: "Horse", name: "", hearts: "0" }],
+    livestock: [{ type: "Chicken", adult: 0, baby: 0, notes: "" }, { type: "Cow", adult: 0, baby: 0, notes: "" }, { type: "Sheep", adult: 0, baby: 0, notes: "" }],
+    sections: {
+      "Bazaar Expansion Targets": [
+        { id: "bz1", title: "25% -> 50% -> 75% -> 100% Bazaar", cat: "Weekly Target", desc: "Capai target omzet mingguan & variasi jenis item terjual untuk membuka kios baru.", icon: "🎪", done: false }
+      ],
+      "3 Windmills (Red, Blue, Yellow)": [
+        { id: "bz2", title: "Red / Blue / Yellow Windmill", cat: "Crafting", desc: "Gunakan energi angin untuk membuat keju, benang, bibit, perhiasan, dan upgrade alat.", icon: "🌬️", done: false }
+      ]
+    }
+  },
+  twotowns: {
+    pin: { current: "", next: "" },
+    profile: { farmer: "", farm: "", date: "Year 1 - Spring 1", spouse: "", heart: "Black" },
+    pets: [{ type: "Dog", name: "", hearts: "0" }, { type: "Cat", name: "", hearts: "0" }, { type: "Horse", name: "", hearts: "0" }, { type: "Owl", name: "", hearts: "0" }],
+    livestock: [{ type: "Chicken", adult: 0, baby: 0, notes: "" }, { type: "Cow", adult: 0, baby: 0, notes: "" }, { type: "Sheep", adult: 0, baby: 0, notes: "" }, { type: "Alpaca", adult: 0, baby: 0, notes: "" }],
+    sections: {
+      "Tunnel & Town Expansions": [
+        { id: "tt1", title: "Proyek Terowongan (1st, 2nd, 3rd Clearing)", cat: "Eileen Board", desc: "Menangkan Cooking Festival untuk menaikkan hati antar wali kota dan membuka request terowongan.", icon: "🚇", done: false }
+      ],
+      "Cooking Festivals & Recipes": [
+        { id: "tt2", title: "6 Kategori Resep (Salad, Soup, Appetizer, Main, Dessert, Drink)", cat: "Cooking", desc: "Siapkan bahan berkualitas tinggi (Star Rank) untuk kontes masak musiman.", icon: "🍲", done: false }
+      ]
+    }
+  }
+};
+
+let appData = JSON.parse(localStorage.getItem("harvestNotebookV3")) || structuredClone(DEFAULT_DATA);
+let currentGame = "hmds";
+let currentTab = "My Farm & Profile";
+let searchQuery = "";
+let filterStatus = "ALL";
+let uploadingItemId = null;
+
+function saveData() {
+  localStorage.setItem("harvestNotebookV3", JSON.stringify(appData));
+}
+
+function applyTheme(gameKey) {
+  const c = THEMES[gameKey].colors;
+  const r = document.documentElement.style;
+  r.setProperty("--bg", c.bg);
+  r.setProperty("--surface", c.surface);
+  r.setProperty("--surface-alt", c.surfaceAlt);
+  r.setProperty("--primary", c.primary);
+  r.setProperty("--primary-light", c.primaryLight);
+  r.setProperty("--accent", c.accent);
+  r.setProperty("--border", c.border);
+  r.setProperty("--shadow", c.shadow);
+}
+
+function renderGameBar() {
+  const bar = document.getElementById("gameBar");
+  bar.innerHTML = Object.keys(THEMES).map(key => `
+    <button class="game-tab ${key === currentGame ? 'active' : ''}" onclick="switchGame('${key}')">
+      ${THEMES[key].name}
+    </button>
+  `).join("");
+}
+
+function switchGame(key) {
+  currentGame = key;
+  currentTab = "My Farm & Profile";
+  searchQuery = "";
+  filterStatus = "ALL";
+  applyTheme(key);
+  renderGameBar();
+  loadPin();
+  renderSubTabs();
+  renderContent();
+}
+
+function loadPin() {
+  const pin = appData[currentGame].pin || { current: "", next: "" };
+  document.getElementById("pinCurrent").value = pin.current;
+  document.getElementById("pinNext").value = pin.next;
+}
+
+function savePin() {
+  appData[currentGame].pin = {
+    current: document.getElementById("pinCurrent").value,
+    next: document.getElementById("pinNext").value
+  };
+  saveData();
+}
+
+function renderSubTabs() {
+  const sections = Object.keys(appData[currentGame].sections);
+  const allTabs = ["My Farm & Profile", ...sections];
+  if (!allTabs.includes(currentTab)) currentTab = allTabs[0];
+
+  document.getElementById("subTabs").innerHTML = allTabs.map(tab => `
+    <button class="sub-tab ${tab === currentTab ? 'active' : ''}" onclick="switchSubTab('${tab.replace(/'/g, "\\'")}')">
+      ${tab}
+    </button>
+  `).join("");
+}
+
+function switchSubTab(tab) {
+  currentTab = tab;
+  searchQuery = "";
+  filterStatus = "ALL";
+  renderSubTabs();
+  renderContent();
+}
+
+function renderContent() {
+  const area = document.getElementById("contentArea");
+  if (currentTab === "My Farm & Profile") {
+    renderProfileTab(area);
+  } else {
+    renderGuideTab(area);
+  }
+}
+
+function renderProfileTab(area) {
+  const g = appData[currentGame];
+  const theme = THEMES[currentGame];
+
+  area.innerHTML = `
+    <div class="profile-grid">
+      <div class="panel-box">
+        <h3 class="pixel-font">IDENTITAS SAVE FILE</h3>
+        <div class="form-row">
+          <label>Nama Karakter (Farmer Name)</label>
+          <input type="text" value="${g.profile.farmer}" placeholder="Contoh: Claire / Jack" oninput="updateProfile('farmer', this.value)" />
+        </div>
+        <div class="form-row">
+          <label>Nama Kebun (Farm Name)</label>
+          <input type="text" value="${g.profile.farm}" placeholder="Contoh: Clover Farm" oninput="updateProfile('farm', this.value)" />
+        </div>
+        <div class="form-row">
+          <label>Tahun & Musim Terakhir</label>
+          <input type="text" value="${g.profile.date}" placeholder="Contoh: Year 2 - Summer 14" oninput="updateProfile('date', this.value)" />
+        </div>
+        <div class="form-row">
+          <label>Target Pasangan & Warna Hati</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" value="${g.profile.spouse}" placeholder="Nama Kandidat" oninput="updateProfile('spouse', this.value)" />
+            <select onchange="updateProfile('heart', this.value)" style="max-width:130px;">
+              ${["Black", "Purple", "Blue", "Green", "Yellow", "Orange", "Red", "Married"].map(h =>
+                `<option value="${h}" ${g.profile.heart === h ? 'selected' : ''}>${h}</option>`
+              ).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:2px solid var(--border); padding-bottom:6px;">
+          <h3 class="pixel-font" style="border:none; margin:0; padding:0;">HEWAN PELIHARAAN (PETS)</h3>
+          <button class="btn" style="padding:3px 8px; font-size:0.72rem;" onclick="addPetRow()">+ Pet</button>
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>Jenis</th><th>Nama Pet</th><th>Hati</th><th></th></tr>
+          </thead>
+          <tbody>
+            ${g.pets.map((p, idx) => `
+              <tr>
+                <td>
+                  <select onchange="updatePet(${idx}, 'type', this.value)" style="padding:3px; font-size:0.8rem;">
+                    ${theme.petTypes.map(pt => `<option value="${pt}" ${p.type === pt ? 'selected' : ''}>${pt}</option>`).join("")}
+                  </select>
+                </td>
+                <td><input type="text" value="${p.name}" placeholder="Nama..." oninput="updatePet(${idx}, 'name', this.value)" /></td>
+                <td style="width:65px;"><input type="number" min="0" max="10" value="${p.hearts}" oninput="updatePet(${idx}, 'hearts', this.value)" /></td>
+                <td style="width:32px; text-align:center;"><button onclick="removePet(${idx})" style="border:none; background:none; cursor:pointer; color:#b00; font-weight:bold;">×</button></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-box" style="margin-top:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:2px solid var(--border); padding-bottom:6px;">
+        <h3 class="pixel-font" style="border:none; margin:0; padding:0;">DATA TERNAK (DEWASA VS ANAKAN / KECIL)</h3>
+        <button class="btn" style="padding:3px 8px; font-size:0.72rem;" onclick="addLivestockRow()">+ Jenis Ternak</button>
+      </div>
+      <table class="mini-table">
+        <thead>
+          <tr>
+            <th>Jenis Ternak</th>
+            <th style="width:110px;">Sudah Dewasa</th>
+            <th style="width:110px;">Masih Kecil</th>
+            <th style="width:90px;">Total</th>
+            <th>Catatan Nama / Level Hati</th>
+            <th style="width:32px;"></th>
+          </tr>
+        </thead>
+        <tbody>
+          ${g.livestock.map((l, idx) => `
+            <tr>
+              <td>
+                <select onchange="updateLivestock(${idx}, 'type', this.value)" style="padding:3px; font-size:0.8rem;">
+                  ${theme.livestockTypes.map(lt => `<option value="${lt}" ${l.type === lt ? 'selected' : ''}>${lt}</option>`).join("")}
+                </select>
+              </td>
+              <td><input type="number" min="0" value="${l.adult}" oninput="updateLivestock(${idx}, 'adult', Number(this.value))" /></td>
+              <td><input type="number" min="0" value="${l.baby}" oninput="updateLivestock(${idx}, 'baby', Number(this.value))" /></td>
+              <td><strong>${(Number(l.adult) || 0) + (Number(l.baby) || 0)} ekor</strong></td>
+              <td><input type="text" value="${l.notes}" placeholder="Misal: Bessy (8 hati), Daisy (anak)..." oninput="updateLivestock(${idx}, 'notes', this.value)" /></td>
+              <td style="text-align:center;"><button onclick="removeLivestock(${idx})" style="border:none; background:none; cursor:pointer; color:#b00; font-weight:bold;">×</button></td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function updateProfile(field, val) { appData[currentGame].profile[field] = val; saveData(); }
+function updatePet(idx, field, val) { appData[currentGame].pets[idx][field] = val; saveData(); }
+function addPetRow() {
+  appData[currentGame].pets.push({ type: THEMES[currentGame].petTypes[0], name: "", hearts: "0" });
+  saveData(); renderContent();
+}
+function removePet(idx) { appData[currentGame].pets.splice(idx, 1); saveData(); renderContent(); }
+
+function updateLivestock(idx, field, val) {
+  appData[currentGame].livestock[idx][field] = val;
+  saveData();
+  if (field === "adult" || field === "baby") renderContent();
+}
+function addLivestockRow() {
+  appData[currentGame].livestock.push({ type: THEMES[currentGame].livestockTypes[0], adult: 0, baby: 0, notes: "" });
+  saveData(); renderContent();
+}
+function removeLivestock(idx) { appData[currentGame].livestock.splice(idx, 1); saveData(); renderContent(); }
+
+function renderGuideTab(area) {
+  const items = appData[currentGame].sections[currentTab] || [];
+  const doneCount = items.filter(i => i.done).length;
+
+  const filtered = items.filter(item => {
+    const matchText = (item.title + " " + item.cat + " " + item.desc).toLowerCase().includes(searchQuery.toLowerCase());
+    const matchStatus = filterStatus === "ALL" || (filterStatus === "DONE" && item.done) || (filterStatus === "TODO" && !item.done);
+    return matchText && matchStatus;
+  });
+
+  area.innerHTML = `
+    <div class="toolbar">
+      <div class="search-group">
+        <input type="text" class="input-ctrl" placeholder="Cari nama, bahan, atau syarat..." value="${searchQuery}" oninput="searchQuery = this.value; renderGuideGridOnly()" />
+        <select class="input-ctrl" style="min-width:140px;" onchange="filterStatus = this.value; renderGuideGridOnly()">
+          <option value="ALL" ${filterStatus === 'ALL' ? 'selected' : ''}>Semua Status</option>
+          <option value="TODO" ${filterStatus === 'TODO' ? 'selected' : ''}>Belum Selesai</option>
+          <option value="DONE" ${filterStatus === 'DONE' ? 'selected' : ''}>Sudah Selesai</option>
+        </select>
+        <button class="btn btn-primary" onclick="openModal()">+ Tambah Item</button>
+      </div>
+      <div class="stats-pill" id="statsPill">Progres: ${doneCount} / ${items.length} (${items.length ? Math.round((doneCount/items.length)*100) : 0}%)</div>
+    </div>
+    <div class="grid" id="guideGrid"></div>
+  `;
+  renderGuideGridOnly();
+}
+
+function renderGuideGridOnly() {
+  const items = appData[currentGame].sections[currentTab] || [];
+  const doneCount = items.filter(i => i.done).length;
+  const pill = document.getElementById("statsPill");
+  if (pill) pill.textContent = `Progres: ${doneCount} / ${items.length} (${items.length ? Math.round((doneCount/items.length)*100) : 0}%)`;
+
+  const filtered = items.filter(item => {
+    const matchText = (item.title + " " + item.cat + " " + item.desc).toLowerCase().includes(searchQuery.toLowerCase());
+    const matchStatus = filterStatus === "ALL" || (filterStatus === "DONE" && item.done) || (filterStatus === "TODO" && !item.done);
+    return matchText && matchStatus;
+  });
+
+  const grid = document.getElementById("guideGrid");
+  if (!grid) return;
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="item-card ${item.done ? 'done' : ''}">
+      <div class="sprite-slot" title="Klik untuk upload sprite asli PNG" onclick="triggerSpriteUpload('${item.id}')">
+        ${item.customImg ? `<img src="${item.customImg}" alt="${item.title}" />` : (item.icon || "🌱")}
+      </div>
+      <div class="item-body">
+        <div class="item-top">
+          <div class="item-title">${item.title}</div>
+          <button class="check-btn" onclick="toggleItem('${item.id}')">${item.done ? '✓' : ''}</button>
+        </div>
+        <span class="badge">${item.cat}</span>
+        <div class="item-desc">${item.desc}</div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleItem(id) {
+  const items = appData[currentGame].sections[currentTab];
+  const target = items.find(i => i.id === id);
+  if (target) {
+    target.done = !target.done;
+    saveData();
+    renderGuideGridOnly();
+  }
+}
+
+function triggerSpriteUpload(id) {
+  uploadingItemId = id;
+  document.getElementById("spriteUploader").click();
+}
+
+function handleSpriteUpload(e) {
+  const file = e.target.files[0];
+  if (!file || !uploadingItemId) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const items = appData[currentGame].sections[currentTab];
+    const target = items.find(i => i.id === uploadingItemId);
+    if (target) {
+      target.customImg = evt.target.result;
+      saveData();
+      renderGuideGridOnly();
+    }
+    uploadingItemId = null;
+  };
+  reader.readAsDataURL(file);
+}
+
+function openModal() { document.getElementById("addModal").classList.add("open"); }
+function closeModal() { document.getElementById("addModal").classList.remove("open"); }
+
+function addNewItem() {
+  const title = document.getElementById("newTitle").value.trim();
+  const cat = document.getElementById("newCat").value.trim() || "Custom";
+  const desc = document.getElementById("newDesc").value.trim();
+  if (!title) return;
+
+  appData[currentGame].sections[currentTab].unshift({
+    id: "custom_" + Date.now(),
+    title, cat, desc, icon: "⭐", done: false
+  });
+  saveData();
+  document.getElementById("newTitle").value = "";
+  document.getElementById("newCat").value = "";
+  document.getElementById("newDesc").value = "";
+  closeModal();
+  renderGuideTab(document.getElementById("contentArea"));
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "harvest-notebook-backup.json";
+  a.click();
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    try {
+      appData = JSON.parse(evt.target.result);
+      saveData();
+      switchGame(currentGame);
+      alert("Data backup berhasil dimuat!");
+    } catch (err) {
+      alert("File JSON tidak valid.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Init
+applyTheme(currentGame);
+renderGameBar();
+loadPin();
+renderSubTabs();
+renderContent();
+</script>
+</body>
+</html>
